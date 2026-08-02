@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+<!-- skill:libraries -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" integrity="sha384-wHFvAtjmgnkA2PJcMsDaCgdipf7X7YV44X/igbLHpvGiq6T5/PvFKl93grpvtbQT" crossorigin="anonymous"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>lucide.createIcons())</script>
+<!-- /skill:libraries -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Destination Beach Tourism | Explore Dubai with comfort</title>
+  <meta name="description" content="Luxury bus rental, tours and transfers across Dubai and the UAE." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: oklch(54% .2 255);
+      --blue-dark: oklch(34% .14 255);
+      --blue-ink: oklch(26% .065 255);
+      --sky: oklch(94% .035 230);
+      --sky-2: oklch(87% .075 224);
+      --mint: oklch(90% .045 170);
+      --ink: oklch(23% .035 255);
+      --muted: oklch(50% .026 255);
+      --paper: oklch(99% .007 250);
+      --line: oklch(25% .045 255 / .13);
+      --orange: oklch(70% .16 48);
+      --yellow: oklch(91% .14 100);
+      --shadow-sm: 0 8px 24px oklch(25% .07 255 / .08);
+      --shadow-md: 0 18px 48px oklch(25% .08 255 / .14);
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; font-size: 16px; line-height: 1.5; overflow-x: hidden; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+    .announcement { min-height: 32px; display: flex; align-items: center; justify-content: center; gap: 10px; color: oklch(99% .007 250); background: var(--blue-ink); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .announcement span { color: var(--yellow); }
+    .site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--line); background: oklch(99% .007 250 / .92); backdrop-filter: blur(14px); }
+    .nav { width: min(1180px, calc(100% - 48px)); min-height: 77px; margin: 0 auto; display: flex; align-items: center; gap: 34px; }
+    .brand { display: flex; align-items: center; width: 174px; min-width: 174px; }
+    .brand img { max-height: 66px; object-fit: contain; object-position: left center; }
+    .nav-links { display: flex; align-items: center; gap: 28px; margin-left: auto; font-size: .72rem; font-weight: 800; }
+    .nav-links a { position: relative; color: var(--ink); padding: 27px 0; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 17px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: center; transition: transform .24s var(--ease); }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-book { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 17px; border-radius: 8px; color: var(--paper); background: var(--blue); box-shadow: 0 6px 16px oklch(54% .2 255 / .22); font-size: .7rem; font-weight: 800; transition: transform .2s var(--ease), background .2s; }
+    .nav-book:hover { transform: translateY(-2px); background: var(--blue-dark); }
+    .menu-toggle { display: none; margin-left: auto; border: 0; padding: 10px; color: var(--blue-ink); background: transparent; }
+
+    .hero { position: relative; padding: 54px 0 54px; overflow: hidden; background: var(--sky); }
+    .hero::before { content: "TRAVEL"; position: absolute; z-index: 0; left: -9%; top: 50px; color: oklch(54% .2 255 / .055); font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(8rem, 22vw, 20rem); font-weight: 800; line-height: .75; letter-spacing: -.12em; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; width: min(1180px, calc(100% - 48px)); min-height: 520px; margin: 0 auto; display: grid; grid-template-columns: .86fr 1.14fr; gap: 5%; align-items: center; }
+    .hero-copy { padding: 22px 0 84px; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-kicker span { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    .hero h1 { max-width: 8.5ch; margin-top: 18px; color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(3.4rem, 5.6vw, 6.2rem); line-height: .92; letter-spacing: -.075em; }
+    .hero h1 em { color: var(--blue); font-style: normal; }
+    .hero-copy > p { max-width: 43ch; margin-top: 22px; color: var(--muted); font-size: .88rem; line-height: 1.62; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
+    .button { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 17px; border: 1px solid transparent; border-radius: 7px; font-size: .71rem; font-weight: 800; transition: transform .24s var(--ease), background .2s, color .2s, border-color .2s; }
+    .button:hover { transform: translateY(-3px); }
+    .button-blue { color: var(--paper); background: var(--blue); box-shadow: 0 9px 20px oklch(54% .2 255 / .2); }
+    .button-blue:hover { background: var(--blue-dark); }
+    .button-white { color: var(--ink); background: var(--paper); border-color: var(--line); box-shadow: var(--shadow-sm); }
+    .button-white:hover { color: var(--blue); border-color: var(--blue); }
+    .button svg { width: 14px; height: 14px; }
+    .hero-trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 31px; max-width: 550px; }
+    .trust-mini { display: grid; grid-template-columns: 24px 1fr; gap: 7px; align-items: start; }
+    .trust-mini svg { width: 17px; color: var(--blue); }
+    .trust-mini strong { display: block; font-size: .61rem; line-height: 1.15; }
+    .trust-mini span { display: block; margin-top: 3px; color: var(--muted); font-size: .54rem; line-height: 1.2; }
+
+    .hero-visual { position: relative; min-height: 510px; }
+    .hero-photo { position: absolute; inset: 0 0 22px 0; overflow: hidden; border-radius: 18px 18px 28px 18px; background: var(--sky-2); box-shadow: var(--shadow-md); }
+    .hero-photo img { height: 100%; object-fit: cover; object-position: center; transition: transform 1s var(--ease); }
+    .hero-photo:hover img { transform: scale(1.055); }
+    .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, oklch(25% .065 255 / .02), oklch(25% .065 255 / .2)); pointer-events: none; }
+    .visual-sticker { position: absolute; z-index: 2; right: 20px; top: 20px; padding: 9px 12px; color: var(--blue-ink); background: var(--yellow); border-radius: 5px; box-shadow: var(--shadow-sm); font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transform: rotate(4deg); }
+    .visual-caption { position: absolute; z-index: 2; left: 18px; bottom: 39px; display: inline-flex; align-items: center; gap: 8px; color: var(--paper); font-size: .68rem; font-weight: 800; text-shadow: 0 1px 5px oklch(25% .065 255 / .4); }
+    .visual-caption svg { width: 15px; color: var(--yellow); }
+    .booking-panel { position: absolute; z-index: 4; right: -20px; bottom: 0; width: 245px; padding: 17px; border: 1px solid oklch(25% .065 255 / .09); border-radius: 12px; background: oklch(99% .007 250 / .97); box-shadow: var(--shadow-md); animation: panelFloat 5s ease-in-out infinite; }
+    @keyframes panelFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .booking-panel h3 { font-size: .8rem; font-weight: 800; }
+    .booking-panel p { margin-top: 4px; color: var(--muted); font-size: .62rem; }
+    .booking-fields { display: grid; gap: 8px; margin-top: 12px; }
+    .booking-field { min-height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+    .booking-field svg { width: 13px; color: var(--blue); }
+    .booking-field select, .booking-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: .6rem; font-weight: 700; }
+    .booking-panel button { width: 100%; min-height: 37px; margin-top: 10px; border: 0; border-radius: 6px; color: var(--paper); background: var(--blue); font-size: .64rem; font-weight: 800; transition: background .2s, transform .2s; }
+    .booking-panel button:hover { transform: translateY(-2px); background: var(--blue-dark); }
+
+    .section { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 82px 0; }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 28px; }
+    .section-label { color: var(--blue); font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .section h2 { margin-top: 8px; font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(2rem, 3.7vw, 3.4rem); line-height: .97; letter-spacing: -.06em; }
+    .section-lede { max-width: 43ch; color: var(--muted); font-size: .81rem; line-height: 1.62; }
+    .section-link { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-size: .67rem; font-weight: 800; white-space: nowrap; }
+    .section-link svg { width: 13px; transition: transform .2s var(--ease); }
+    .section-link:hover svg { transform: translateX(4px); }
+
+    .tour-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .tour-card { position: relative; overflow: hidden; min-height: 233px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+    .tour-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-md); }
+    .tour-image { position: relative; height: 137px; overflow: hidden; background: var(--sky-2); }
+    .tour-image img { height: 100%; object-fit: cover; transition: transform .65s var(--ease); }
+    .tour-card:hover .tour-image img { transform: scale(1.08); }
+    .tour-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, oklch(25% .065 255 / .14)); }
+    .tour-body { padding: 12px 13px 14px; }
+    .tour-body h3 { font-size: .77rem; line-height: 1.1; }
+    .tour-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--muted); font-size: .59rem; }
+    .tour-price { margin-top: 6px; color: var(--blue); font-size: .68rem; font-weight: 800; }
+    .tour-price span { color: var(--muted); font-size: .58rem; font-weight: 600; }
+
+    .value-band { position: relative; overflow: hidden; padding: 77px 0; color: var(--paper); background: var(--blue); }
+    .value-band::after { content: "WHY US"; position: absolute; right: -4%; bottom: -16px; color: oklch(99% .007 250 / .08); font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(7rem, 18vw, 17rem); font-weight: 800; line-height: .72; letter-spacing: -.12em; pointer-events: none; }
+    .value-inner { position: relative; z-index: 1; width: min(1180px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; align-items: center; }
+    .value-copy .section-label { color: var(--yellow); }
+    .value-copy h2 { max-width: 8ch; margin-top: 10px; font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: .9; letter-spacing: -.07em; }
+    .value-copy p { max-width: 42ch; margin-top: 20px; color: oklch(99% .007 250 / .74); font-size: .82rem; line-height: 1.65; }
+    .value-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid oklch(99% .007 250 / .28); }
+    .value-item { min-height: 138px; padding: 22px 22px 18px 0; border-bottom: 1px solid oklch(99% .007 250 / .28); }
+    .value-item:nth-child(even) { padding-left: 22px; border-left: 1px solid oklch(99% .007 250 / .28); }
+    .value-item svg { width: 18px; color: var(--yellow); }
+    .value-item h3 { margin-top: 15px; font-family: "Plus Jakarta Sans", sans-serif; font-size: .95rem; }
+    .value-item p { margin-top: 5px; color: oklch(99% .007 250 / .66); font-size: .67rem; line-height: 1.45; }
+
+    .activities { background: var(--paper); }
+    .activity-grid { display: grid; grid-template-columns: 1.16fr .84fr; gap: 13px; }
+    .activity-card { position: relative; min-height: 340px; overflow: hidden; border-radius: 10px; color: var(--paper); background: var(--blue-ink); }
+    .activity-card.small { min-height: 163px; }
+    .activity-card img { height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+    .activity-card:hover img { transform: scale(1.06); }
+    .activity-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, oklch(19% .047 191 / .9)); }
+    .activity-copy { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; }
+    .activity-copy small { color: var(--yellow); font-size: .6rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .activity-copy h3 { margin-top: 7px; font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(1.35rem, 3vw, 2.6rem); line-height: .92; letter-spacing: -.06em; }
+    .activity-copy p { max-width: 39ch; margin-top: 7px; color: oklch(99% .007 250 / .72); font-size: .69rem; }
+    .activity-stack { display: grid; gap: 13px; }
+
+    .fleet-section { padding-top: 22px; background: var(--sky); }
+    .fleet-header { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .fleet-header p { max-width: 44ch; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    .fleet-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 28px; }
+    .fleet-card { position: relative; overflow: hidden; min-height: 306px; border-radius: 9px 9px 88px 9px; color: var(--paper); background: var(--blue-ink); box-shadow: var(--shadow-sm); }
+    .fleet-card img { height: 100%; min-height: 306px; object-fit: cover; transition: transform .7s var(--ease); }
+    .fleet-card:hover img { transform: scale(1.07); }
+    .fleet-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 36%, oklch(19% .047 191 / .94)); }
+    .fleet-info { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; }
+    .fleet-info small { color: var(--yellow); font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .fleet-info h3 { margin-top: 7px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.65rem; line-height: .9; letter-spacing: -.06em; }
+    .fleet-info p { margin-top: 7px; color: oklch(99% .007 250 / .72); font-size: .68rem; }
+    .fleet-specs { display: flex; gap: 13px; margin-top: 10px; color: var(--paper); font-size: .61rem; font-weight: 800; }
+    .fleet-specs span::before { content: "✓"; margin-right: 4px; color: var(--yellow); }
+
+    .about-section { padding-top: 89px; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; align-items: center; }
+    .about-photo { position: relative; min-height: 400px; overflow: hidden; border-radius: 10px; background: var(--sky-2); }
+    .about-photo img { height: 100%; min-height: 400px; object-fit: cover; }
+    .about-photo::before { content: ""; position: absolute; z-index: 1; inset: 17px; border: 1px solid oklch(99% .007 250 / .7); border-radius: 7px; pointer-events: none; }
+    .about-content h2 { max-width: 9ch; }
+    .about-content > p { max-width: 53ch; margin-top: 20px; color: var(--muted); font-size: .84rem; line-height: 1.68; }
+    .about-points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .about-point { display: flex; gap: 9px; align-items: start; font-size: .7rem; font-weight: 800; }
+    .about-point svg { width: 15px; color: var(--blue); }
+
+    .testimonials { padding-top: 12px; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .testimonial { padding: 23px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); box-shadow: var(--shadow-sm); }
+    .stars { color: var(--orange); letter-spacing: .15em; font-size: .68rem; }
+    .testimonial p { margin-top: 17px; color: var(--ink); font-size: .78rem; line-height: 1.6; }
+    .person { display: flex; align-items: center; gap: 9px; margin-top: 20px; font-size: .67rem; font-weight: 800; }
+    .avatar { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: var(--blue-ink); background: var(--sky-2); font-size: .6rem; }
+    .person small { display: block; margin-top: 2px; color: var(--muted); font-size: .58rem; font-weight: 600; }
+
+    .cta-band { padding: 68px 0; color: var(--paper); background: var(--blue-ink); }
+    .cta-inner { width: min(1180px, calc(100% - 48px)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta-inner h2 { max-width: 13ch; font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(2rem, 4vw, 3.7rem); line-height: .95; letter-spacing: -.07em; }
+    .cta-inner p { max-width: 39ch; margin-top: 13px; color: oklch(99% .007 250 / .64); font-size: .78rem; }
+    .footer { padding: 39px 0 24px; color: var(--paper); background: var(--blue-ink); border-top: 1px solid oklch(99% .007 250 / .16); }
+    .footer-inner { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr .8fr .8fr 1fr; gap: 6%; padding-bottom: 40px; }
+    .footer-logo { width: 170px; padding: 7px; border-radius: 7px; background: var(--paper); }
+    .footer p { max-width: 30ch; margin-top: 14px; color: oklch(99% .007 250 / .6); font-size: .73rem; line-height: 1.6; }
+    .footer h3 { color: var(--yellow); font-size: .63rem; letter-spacing: .13em; text-transform: uppercase; }
+    .footer-links { display: grid; gap: 8px; margin-top: 13px; color: oklch(99% .007 250 / .68); font-size: .7rem; }
+    .footer-links a:hover { color: var(--paper); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 16px; border-top: 1px solid oklch(99% .007 250 / .16); color: oklch(99% .007 250 / .42); font-size: .61rem; }
+
+    .toast { position: fixed; z-index: 80; left: 50%; bottom: 22px; transform: translate(-50%, 18px); opacity: 0; pointer-events: none; max-width: calc(100% - 30px); padding: 12px 16px; border-radius: 6px; color: var(--blue-ink); background: var(--yellow); box-shadow: var(--shadow-md); font-size: .7rem; font-weight: 800; transition: opacity .24s, transform .24s var(--ease); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .hero-copy { animation: heroIn .8s var(--ease) both; }
+    .hero-visual { animation: heroVisualIn .9s .08s var(--ease) both; }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes heroVisualIn { from { opacity: 0; transform: translateX(22px) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } html { scroll-behavior: auto; } }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; }
+      .nav-book { padding-inline: 12px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 20px; }
+      .hero-copy { padding-bottom: 0; }
+      .hero-visual { min-height: 420px; }
+      .hero-photo { inset: 0 0 0 12%; }
+      .hero-trust { max-width: 520px; }
+      .booking-panel { right: 0; }
+      .tour-grid { grid-template-columns: repeat(2, 1fr); }
+      .value-inner, .about-grid { grid-template-columns: 1fr; gap: 35px; }
+      .value-copy h2, .about-content h2 { max-width: 13ch; }
+      .fleet-rail { grid-template-columns: repeat(3, minmax(260px, 1fr)); overflow-x: auto; }
+      .fleet-card { min-width: 270px; }
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+      .footer-grid > :last-child { grid-column: span 3; }
+    }
+    @media (max-width: 680px) {
+      .announcement { padding-inline: 10px; font-size: .56rem; }
+      .nav, .hero-inner, .section, .value-inner, .cta-inner, .footer-inner { width: min(100% - 32px, 1180px); }
+      .nav { min-height: 70px; }
+      .brand { width: 142px; min-width: 142px; }
+      .brand img { max-height: 58px; }
+      .nav-links, .nav-book { display: none; }
+      .menu-toggle { display: block; }
+      .nav.mobile-visible .nav-links { position: fixed; inset: 101px 16px auto; display: grid; gap: 0; padding: 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); box-shadow: var(--shadow-md); }
+      .nav.mobile-visible .nav-links a { padding: 14px 11px; border-bottom: 1px solid var(--line); color: var(--ink); }
+      .nav.mobile-visible .nav-links a:last-child { border-bottom: 0; }
+      .nav.mobile-visible .nav-links a::after { display: none; }
+      .hero { padding: 39px 0 20px; }
+      .hero-inner { min-height: auto; }
+      .hero h1 { font-size: clamp(3.4rem, 16.5vw, 5.8rem); }
+      .hero-copy > p { max-width: 35ch; }
+      .hero-trust { grid-template-columns: repeat(2, 1fr); gap: 14px 8px; }
+      .hero-visual { min-height: 430px; margin-top: 13px; }
+      .hero-photo { inset: 0 0 12px; border-radius: 13px; }
+      .booking-panel { right: 12px; bottom: 0; width: 232px; }
+      .visual-sticker { right: 13px; top: 13px; }
+      .section { padding: 64px 0; }
+      .section-top { display: block; }
+      .section-lede { margin-top: 16px; }
+      .section-top .section-link { margin-top: 14px; }
+      .tour-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .tour-card { min-height: 219px; }
+      .tour-image { height: 111px; }
+      .tour-body { padding: 11px; }
+      .tour-body h3 { font-size: .7rem; }
+      .tour-meta { font-size: .54rem; }
+      .value-band { padding: 67px 0; }
+      .value-list { grid-template-columns: 1fr; }
+      .value-item, .value-item:nth-child(even) { min-height: auto; padding: 19px 0; border-left: 0; }
+      .activity-grid { grid-template-columns: 1fr; }
+      .activity-card, .activity-card.small { min-height: 245px; }
+      .activity-stack { grid-template-columns: repeat(2, 1fr); }
+      .activity-stack .activity-card { min-height: 175px; }
+      .activity-copy h3 { font-size: 1.6rem; }
+      .fleet-section { padding-top: 12px; }
+      .fleet-header { display: block; }
+      .fleet-header p { margin-top: 15px; }
+      .fleet-rail { display: flex; gap: 11px; padding-bottom: 7px; }
+      .fleet-card { flex: 0 0 80vw; min-height: 305px; }
+      .fleet-card img { min-height: 305px; }
+      .about-photo, .about-photo img { min-height: 290px; }
+      .about-points { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .testimonial { padding: 19px; }
+      .cta-inner { display: block; }
+      .cta-inner .button { margin-top: 22px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 31px 20px; }
+      .footer-grid > :first-child, .footer-grid > :last-child { grid-column: span 2; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement"><span>Destination Beach Tourism</span> · Dubai & UAE · <span>24/7 customer support</span></div>
+  <header class="site-header">
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Destination Beach Tourism home"><img src="https://destinationbeachtourism.com/wp-content/uploads/2026/05/logo.webp" alt="Destination Beach Tourism logo"></a>
+      <div class="nav-links"><a class="active" href="#home">Home</a><a href="#tours">Tours</a><a href="#services">Services</a><a href="#fleet">Fleet</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
+      <a class="nav-book" href="#book">Book Now</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><i data-lucide="menu"></i></button>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span></span> Modern travel across the UAE</div>
+          <h1>Explore Dubai with <em>comfort</em> and luxury.</h1>
+          <p>We provide top-quality tours and transportation services to make your Dubai journey comfortable, memorable and easy to book.</p>
+          <div class="hero-actions"><a class="button button-blue" href="#tours">Explore tours <i data-lucide="arrow-up-right"></i></a><a class="button button-white" href="#contact">Contact us</a></div>
+          <div class="hero-trust"><div class="trust-mini"><i data-lucide="badge-check"></i><div><strong>Best price</strong><span>Guarantee</span></div></div><div class="trust-mini"><i data-lucide="user-round-check"></i><div><strong>Professional</strong><span>Drivers</span></div></div><div class="trust-mini"><i data-lucide="headphones"></i><div><strong>24/7 customer</strong><span>Support</span></div></div><div class="trust-mini"><i data-lucide="bus-front"></i><div><strong>Luxury</strong><span>Fleet</span></div></div></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1500&q=90" alt="Dubai coastline and skyline" loading="eager"></div>
+          <div class="visual-sticker">Dubai · UAE</div><div class="visual-caption"><i data-lucide="map-pin"></i> Your next stop starts here</div>
+          <form class="booking-panel" id="book"><h3>Book your tour</h3><p>Tell us the basics, we’ll handle the rest.</p><div class="booking-fields"><label class="booking-field"><i data-lucide="map-pin"></i><select aria-label="Select tour"><option>Select tour</option><option>Dubai City Tour</option><option>Abu Dhabi City Tour</option><option>Airport Transfer</option><option>Beach Escape</option></select></label><label class="booking-field"><i data-lucide="calendar-days"></i><input aria-label="Select date" type="date" value="2026-08-05"></label><label class="booking-field"><i data-lucide="users"></i><select aria-label="Number of people"><option>No. of people</option><option>1 to 8</option><option>9 to 20</option><option>21 to 35</option><option>36 to 53</option></select></label></div><button type="submit">Book Now <i data-lucide="arrow-right"></i></button></form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tours"><div class="section-top"><div><div class="section-label">Popular experiences</div><h2>Find your next escape.</h2></div><p class="section-lede">From desert adventures and water activities to city highlights, choose the day you want and we’ll make the journey simple.</p><a class="section-link" href="#services">View all tours <i data-lucide="arrow-right"></i></a></div><div class="tour-grid"><article class="tour-card reveal"><div class="tour-image"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=700&q=85" alt="Desert safari vehicle" loading="lazy"></div><div class="tour-body"><h3>Desert Safari</h3><div class="tour-meta"><span>20 reviews</span><span>Dubai</span></div><div class="tour-price">AED 160 <span>per person from</span></div></div></article><article class="tour-card reveal"><div class="tour-image"><img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=700&q=85" alt="Luxury yacht cruise" loading="lazy"></div><div class="tour-body"><h3>Yacht Cruise</h3><div class="tour-meta"><span>18 reviews</span><span>Marina</span></div><div class="tour-price">AED 250 <span>per person from</span></div></div></article><article class="tour-card reveal"><div class="tour-image"><img src="https://images.unsplash.com/photo-1560089000-7433a4ebbd64?auto=format&fit=crop&w=700&q=85" alt="Jet ski on the water" loading="lazy"></div><div class="tour-body"><h3>Jet Ski Ride</h3><div class="tour-meta"><span>15 reviews</span><span>Jumeirah</span></div><div class="tour-price">AED 30 <span>per person from</span></div></div></article><article class="tour-card reveal"><div class="tour-image"><img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=700&q=85" alt="Abu Dhabi mosque" loading="lazy"></div><div class="tour-body"><h3>Abu Dhabi Tour</h3><div class="tour-meta"><span>25 reviews</span><span>Abu Dhabi</span></div><div class="tour-price">AED 250 <span>per person from</span></div></div></article></div></section>
+
+    <section class="value-band" id="services"><div class="value-inner"><div class="value-copy reveal"><div class="section-label">Why choose us</div><h2>Travel better, from booking to arrival.</h2><p>Destination Beach Tourism brings together trained drivers, well-maintained vehicles and flexible routes for families, companies and private groups.</p><a class="button button-white" href="#book">Get a free quote <i data-lucide="arrow-up-right"></i></a></div><div class="value-list"><article class="value-item reveal"><i data-lucide="badge-check"></i><h3>Best price guarantee</h3><p>Clear options and practical vehicles for your group size.</p></article><article class="value-item reveal"><i data-lucide="messages-square"></i><h3>24/7 live chat support</h3><p>A real team ready to answer questions before your trip.</p></article><article class="value-item reveal"><i data-lucide="zap"></i><h3>Fast booking</h3><p>Tell us your route and we’ll get the right ride moving.</p></article><article class="value-item reveal"><i data-lucide="wifi"></i><h3>Comfort onboard</h3><p>Air conditioning, spacious seating and smooth group travel.</p></article></div></div></section>
+
+    <section class="section activities"><div class="section-top"><div><div class="section-label">Our experience</div><h2>More than a bus ride.</h2></div><p class="section-lede">Explore the city, the coast and the water with one dependable partner for the whole day.</p></div><div class="activity-grid"><article class="activity-card reveal"><img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1200&q=88" alt="Abu Dhabi skyline and mosque" loading="lazy"><div class="activity-copy"><small>City highlights</small><h3>Dubai & Abu Dhabi city tours</h3><p>Cover the icons, keep the day comfortable and leave the driving to us.</p></div></article><div class="activity-stack"><article class="activity-card small reveal"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=88" alt="Beach escape" loading="lazy"><div class="activity-copy"><small>Water activities</small><h3>Beach escapes</h3></div></article><article class="activity-card small reveal"><img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?auto=format&fit=crop&w=900&q=88" alt="Luxury boat on the sea" loading="lazy"><div class="activity-copy"><small>On the water</small><h3>Yacht & dhow cruises</h3></div></article></div></div></section>
+
+    <section class="section fleet-section" id="fleet"><div class="fleet-header"><div><div class="section-label">Our luxury fleet</div><h2>Right-sized for every group.</h2></div><p>Modern coaches for long routes, city tours and private group days. Choose your vehicle, then request a quote.</p></div><div class="fleet-rail"><article class="fleet-card reveal"><img src="https://destinationbeachtourism.com/wp-content/uploads/2025/05/King-Long_53-Seater-Bus-_2023_29572_29572_23395248892-1_small.webp" alt="King Long 53 seater bus" loading="lazy"><div class="fleet-info"><small>01 · Full-size coach</small><h3>King Long 53 Seater</h3><p>Spacious, reliable and comfortable for group travel.</p><div class="fleet-specs"><span>53 seats</span><span>AC</span><span>Tour ready</span></div></div></article><article class="fleet-card reveal"><img src="https://destinationbeachtourism.com/wp-content/uploads/2025/09/53-Seater-Yutong-2026_Page_1_Image_0001-4-909x800.jpg" alt="Yutong 53 seater bus" loading="lazy"><div class="fleet-info"><small>02 · Premium coach</small><h3>Yutong 53 Seater</h3><p>Smooth handling and a calm cabin for full-day UAE routes.</p><div class="fleet-specs"><span>53 seats</span><span>Climate control</span><span>Premium</span></div></div></article><article class="fleet-card reveal"><img src="https://destinationbeachtourism.com/wp-content/uploads/2025/09/Mohd_Anwer_Transport_Buses_20251_Page_4-700x991.jpg" alt="King Long 35 seater bus" loading="lazy"><div class="fleet-info"><small>03 · Mid-size coach</small><h3>King Long 35 Seater</h3><p>Flexible for city tours, shuttles and private days.</p><div class="fleet-specs"><span>35 seats</span><span>Easy boarding</span><span>City ready</span></div></div></article></div></section>
+
+    <section class="section about-section" id="about"><div class="about-grid"><div class="about-photo reveal"><img src="https://destinationbeachtourism.com/wp-content/uploads/2025/05/airport_transfers_from_dubai_to_abu_dhabi_airport_transfers_3__1.webp" alt="Airport transfer vehicle" loading="lazy"></div><div class="about-content reveal"><div class="section-label">Know about us</div><h2>Professional transport, personal service.</h2><p>At Destination Beach Tourism LLC, we specialize in tourism, vehicle rental and leasing services. Our vehicles are kept in pristine condition, our drivers are carefully selected and trained, and our team stays connected so your trip runs smoothly.</p><div class="about-points"><div class="about-point"><i data-lucide="check-circle-2"></i><span>Vehicles from 2020 to 2025</span></div><div class="about-point"><i data-lucide="check-circle-2"></i><span>Dubai and UAE coverage</span></div><div class="about-point"><i data-lucide="check-circle-2"></i><span>Trained professional drivers</span></div><div class="about-point"><i data-lucide="check-circle-2"></i><span>Available for private groups</span></div></div><a class="button button-blue" href="#contact" style="margin-top:25px">Talk to our team <i data-lucide="arrow-up-right"></i></a></div></div></section>
+
+    <section class="section testimonials"><div class="section-top"><div><div class="section-label">Guest stories</div><h2>Good trips feel easy.</h2></div><p class="section-lede">A few words from the people who chose the comfortable way to move around Dubai.</p></div><div class="testimonial-grid"><article class="testimonial reveal"><div class="stars">★★★★★</div><p>“The bus was clean and comfortable, the driver was punctual and professional, and our company outing went smoothly.”</p><div class="person"><span class="avatar">AR</span><span>Ali R.<small>Corporate client</small></span></div></article><article class="testimonial reveal"><div class="stars">★★★★★</div><p>“The team was responsive, prices were fair and the ride was smooth. It made our family day completely stress-free.”</p><div class="person"><span class="avatar">FH</span><span>Fatima H.<small>Private customer</small></span></div></article><article class="testimonial reveal"><div class="stars">★★★★★</div><p>“The vehicle was in top condition and the service was excellent. Definitely booking again for our next event.”</p><div class="person"><span class="avatar">JS</span><span>Juliana S.<small>Event organizer</small></span></div></article></div></section>
+
+    <section class="cta-band" id="contact"><div class="cta-inner"><div><h2>Ready to make the journey easier?</h2><p>Tell us your route, group size and travel date. We’ll help you choose the right vehicle.</p></div><a class="button button-blue" href="tel:+971504943662" style="background:var(--yellow);color:var(--blue-ink)">Call +971 50 494 3662 <i data-lucide="phone"></i></a></div></section>
+  </main>
+
+  <footer class="footer"><div class="footer-inner"><div class="footer-grid"><div><img class="footer-logo" src="https://destinationbeachtourism.com/wp-content/uploads/2026/05/logo.webp" alt="Destination Beach Tourism logo"><p>Luxury bus rental, cars, transfers and travel experiences across Dubai and the UAE.</p></div><div><h3>Explore</h3><div class="footer-links"><a href="#home">Home</a><a href="#tours">Tours</a><a href="#services">Services</a><a href="#fleet">Fleet</a></div></div><div><h3>Company</h3><div class="footer-links"><a href="#about">About us</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="https://destinationbeachtourism.com/shuttle-services/">Shuttle services</a></div></div><div><h3>Contact</h3><div class="footer-links"><a href="tel:+971504943662">+971 50 494 3662</a><a href="mailto:info@destinationbeachtourism.com">info@destinationbeachtourism.com</a><a href="#book">Request a free quote</a></div></div></div><div class="footer-bottom"><span>© 2026 Destination Beach Tourism LLC</span><span>Dubai · UAE · Available 24/7</span></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Thanks. We’ll match you with the best tour and vehicle.</div>
+
+  <script>
+    lucide.createIcons();
+    const nav = document.getElementById('nav');
+    const menuToggle = document.getElementById('menuToggle');
+    menuToggle.addEventListener('click', () => { const open = nav.classList.toggle('mobile-visible'); document.body.classList.toggle('menu-open', open); menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.innerHTML = open ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>'; lucide.createIcons(); });
+    nav.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('mobile-visible'); document.body.classList.remove('menu-open'); menuToggle.setAttribute('aria-expanded','false'); menuToggle.innerHTML = '<i data-lucide="menu"></i>'; lucide.createIcons(); }));
+    document.getElementById('book').addEventListener('submit', event => { event.preventDefault(); const toast = document.getElementById('toast'); toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3200); });
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${Math.min(i * 35, 220)}ms`; observer.observe(el); });
+  </script>
+</body>
+</html>
